@@ -19,7 +19,7 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyDescription("Offline local code editor, compiler and live preview")]
 [assembly: AssemblyCompany("Local Tools")]
 [assembly: AssemblyProduct("Local Code Compiler")]
-[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyVersion("1.2.1.0")]
 
 internal static class Program
 {

@@ -2,7 +2,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.github.laxtline</groupId>
   <artifactId>pratice-code-editor-windows</artifactId>
-  <version>1.2.0</version>
+  <version>1.2.1</version>
   <packaging>exe</packaging>
   <name>Local Code Compiler Windows Installer</name>
   <description>Offline Windows installer for Local Code Compiler, with bundled Python and editor assets.</description>

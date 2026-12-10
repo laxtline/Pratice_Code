@@ -1,6 +1,6 @@
 # Local Code Compiler
 
-Version 1.2.0 adds independent Output font zoom (click Output, then Ctrl+= / Ctrl+- / Ctrl+0) and disables wrapping for editor/output lines. Long lines scroll horizontally. Output text size is saved separately from the editor.
+Version 1.2.1 updates bundled Python to 3.14.11. The Output panel keeps its own font zoom (click Output, then Ctrl+= / Ctrl+- / Ctrl+0), and long editor and output lines scroll horizontally.
 
 ## Downloads
 
@@ -20,7 +20,7 @@ When the setup EXE is beside the existing `workspace`, the import option copies 
 
 `python build_installer.py` rebuilds Setup using the current native app EXE. `python test_installer.py` verifies installation, bundled execution, importing source files, upgrade preservation and uninstall preservation in an isolated build folder. The setup payload contains no personal workspace code or databases.
 
-Double-click **`Local Code Compiler.exe`**. It opens its own Windows window with the same local editor, terminal, language switching and preview. No browser tab or terminal window is needed. The app includes its own Python 3.14.10 runtime. Code files remain in `workspace` beside the EXE; closing and reopening the app preserves them. The browser version and the Windows app use the same workspace when the EXE stays in this project folder.
+Double-click **`Local Code Compiler.exe`**. It opens its own Windows window with the same local editor, terminal, language switching and preview. No browser tab or terminal window is needed. The app includes its own Python 3.14.11 runtime. Code files remain in `workspace` beside the EXE; closing and reopening the app preserves them. The browser version and the Windows app use the same workspace when the EXE stays in this project folder.
 
 The app starts its own loopback server at `127.0.0.1:8123` and stops it when the window closes. F11 toggles full screen. The first launch extracts bundled program files to `.desktop-runtime`; do not edit those extracted files. User code is stored separately in `workspace`, and app settings/logs are in `data`. The EXE is approximately 13 MB. It uses the Microsoft Edge WebView2 and .NET Framework runtimes already installed on this computer. Additional language runtimes such as Node.js are still required for those languages.
 
@@ -32,7 +32,7 @@ A local recreation of the Programiz compiler layout and core Python behavior. Th
 
 ## Start
 
-Double-click `start.cmd`. It starts the server in the background and opens **http://127.0.0.1:8000**. Reusing it does not start a second server. Double-click `stop.cmd` to stop it and all owned code runs.
+Double-click `start-and-open.bat`. It starts the server in the background and opens **http://127.0.0.1:8000**. Reusing it does not start a second server. Double-click `stop-server.bat` to stop it and all owned code runs.
 
 Or run `python server.py` in this directory. Python 3.10+ is required; no Python dependencies or frontend build is needed. Assets and the CodeMirror editor are included locally. Stop the server with Ctrl+C.
 
@@ -64,7 +64,7 @@ Run `python test_server.py` while the server is running. Nine integration checks
 
 ## GitHub Packages
 
-The Maven package is `com.github.laxtline:pratice-code-editor-windows:1.2.0` with type `exe`. It contains the same Windows installer as the release. GitHub Packages requires authentication for Maven downloads.
+The Maven package is `com.github.laxtline:pratice-code-editor-windows:1.2.1` with type `exe`. It contains the same Windows installer as the release. GitHub Packages requires authentication for Maven downloads.
 
 ## Source checkout
 

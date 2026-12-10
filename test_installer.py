@@ -3,17 +3,23 @@ from pathlib import Path
 from urllib.request import Request,urlopen
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import time
 
 ROOT=Path(__file__).resolve().parent
-SETUP=ROOT/'Local-Code-Compiler-Setup.exe'
 UNINSTALL=ROOT/'build'/'installer'/'Uninstall.exe'
 test_base=ROOT/'build'/'installer-tests'
 test_base.mkdir(parents=True,exist_ok=True)
-folder=Path(tempfile.mkdtemp(prefix='install-',dir=test_base))
-assert folder.resolve().is_relative_to(test_base.resolve())
+test_root=Path(tempfile.mkdtemp(prefix='install-',dir=test_base))
+assert test_root.resolve().is_relative_to(test_base.resolve())
+folder=test_root/'installed'
+SETUP=test_root/'Local-Code-Compiler-Setup.exe'
+shutil.copyfile(ROOT/SETUP.name,SETUP)
+source=test_root/'workspace'/'main.py'
+source.parent.mkdir()
+source.write_text('print("Imported source")\n',encoding='utf-8')
 
 def install():
     subprocess.run([str(SETUP),'--silent','--test','--target',str(folder),'--import-code'],check=True)
@@ -27,7 +33,7 @@ assert (runtime/'server.py').is_file()
 assert (runtime/'static'/'index.html').is_file()
 assert (folder/'Local Code Compiler.exe').is_file()
 assert (folder/'Uninstall.exe').is_file()
-assert (folder/'workspace'/'main.py').read_bytes()==(ROOT/'workspace'/'main.py').read_bytes()
+assert (folder/'workspace'/'main.py').read_bytes()==source.read_bytes()
 print('PASS: all application/runtime files installed; existing code imported.',flush=True)
 
 env=dict(os.environ,LOCAL_COMPILER_HOME=str(folder),PYTHONIOENCODING='utf-8')

@@ -45,7 +45,7 @@ def get_release(token,tag):
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('action',choices=['create','upload','publish','status','runs'])
-    parser.add_argument('--tag',default='v1.2.0');parser.add_argument('--sha');parser.add_argument('--notes');parser.add_argument('--file')
+    parser.add_argument('--tag',default='v1.2.0');parser.add_argument('--sha');parser.add_argument('--notes');parser.add_argument('--file');parser.add_argument('--name')
     args=parser.parse_args();token=credential()
     if args.action=='create':
         current=get_release(token,args.tag)
@@ -53,7 +53,7 @@ def main():
             print(json.dumps({'existing':True,'id':current['id'],'draft':current['draft']}));return
         if not args.sha or not args.notes:raise RuntimeError('--sha and --notes required')
         result=api(token,ROOT+'/releases','POST',{'tag_name':args.tag,'target_commitish':args.sha,
-            'name':'Local Code Compiler '+args.tag.lstrip('v')+' — Output zoom and no word wrap',
+            'name':args.name or 'Local Code Compiler '+args.tag.lstrip('v'),
             'body':Path(args.notes).read_text(encoding='utf-8'),'draft':True,'prerelease':False})
         print(json.dumps({k:result.get(k) for k in ['id','tag_name','draft','html_url']}))
     elif args.action=='upload':
